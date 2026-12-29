@@ -89,12 +89,13 @@ function Explore() {
         <div className="container text-center">
           <h1 className="display-5 fw-bold">Explore Our Tours</h1>
           <p className="lead mx-auto" style={{ maxWidth: "640px" }}>
-            Hand‑picked experiences designed to inspire, educate, and delight.
+            Browse sample experiences across Kenya, from wildlife destinations to coastal and cultural attractions.
           </p>
         </div>
       </div>
 
       <section className="container my-5">
+        <div className="alert alert-info" role="note">Sample tour descriptions, durations and prices are illustrative portfolio content, not confirmed offers or availability.</div>
         <div className="d-flex justify-content-center mb-4">
           <div className="btn-group">
             {categories.map((cat) => (
@@ -130,7 +131,7 @@ function Explore() {
                   <div className="d-flex justify-content-between align-items-center mt-auto">
                     <span className="fw-bold">{tour.price}</span>
                     <Link to="/contact" className="btn btn-primary btn-sm">
-                      Book Now
+                      View enquiry page
                     </Link>
                   </div>
                 </div>
