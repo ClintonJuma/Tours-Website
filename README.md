@@ -31,6 +31,7 @@ Import this repository into Vercel and select the `fullstack-vercel` branch. The
 Set the following environment variable in the Vercel project settings for Production, Preview and Development as appropriate:
 
 - `DATABASE_URL`: Neon PostgreSQL connection string for the `zabs_explorers` database. Keep it secret and never place it in GitHub source code.
+- `ADMIN_TOKEN`: a long, randomly generated secret used to protect the private `/admin` enquiry dashboard. Keep it secret and never place it in GitHub source code.
 
 After deployment, verify `/api/health`, `/api/tours`, and submit a test enquiry. Do not use the form for real customer enquiries until the production deployment and database connection have been verified.
 
