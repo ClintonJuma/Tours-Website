@@ -50,7 +50,7 @@ function App() {
               <p className="footer-copy">Thoughtfully planned experiences that bring you closer to Kenya's landscapes, wildlife and culture.</p>
             </div>
             <div className="col-6 col-lg-2"><h2>Explore</h2><Link to="/explore">Destinations</Link><Link to="/gallery">Gallery</Link><Link to="/about">Our story</Link></div>
-            <div className="col-6 col-lg-3"><h2>Start planning</h2><Link to="/contact">Send an enquiry</Link><a href="mailto:hello@zabsexplorers.com">Email the team</a></div>
+            <div className="col-6 col-lg-3"><h2>Start planning</h2><Link to="/contact">Send an enquiry</Link><Link to="/contact">Contact the team</Link></div>
           </div>
           <div className="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2 mt-4 pt-3"><span>© {new Date().getFullYear()} Zabs Explorers</span><span>Enquiries are requests, not confirmed bookings.</span></div>
         </div>

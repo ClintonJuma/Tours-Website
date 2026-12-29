@@ -1,127 +1,44 @@
-# Zabs Explorers
+# Zabs Explorers — Full-stack tour enquiry website
 
-**Live website:** https://zabs-explorers-platform.onrender.com  
-**GitHub repository:** https://github.com/ClintonJuma/Tours-Website
+A React and Vite website for the Zabs Explorers travel concept. The frontend presents tour experiences and sends visitor enquiries to a serverless API backed by Neon PostgreSQL.
 
-Zabs Explorers is a full-stack travel discovery and tour enquiry application focused on experiences across Kenya. Visitors can browse the experience catalogue, filter by category, search destinations and send an enquiry. Staff can securely manage enquiries and publish or hide tours through a private operations dashboard.
+## Features
 
-## Live demo
-
-Open the deployed website: **[Zabs Explorers](https://zabs-explorers-platform.onrender.com)**
-
-The repository is public, and the deployed application is hosted on Render. The React frontend and Node.js API are served by the same application and connect to the dedicated Neon PostgreSQL database.
-
-## Product features
-
-### Visitor experience
-- Responsive home page, experience catalogue, gallery and company information.
-- Search and category filtering for tours.
-- Experience details including region, duration, indicative KES price and description.
-- Enquiry form with preferred travel date, traveller count, consent and honeypot spam field.
+- Responsive home, Explore, Gallery, About and Enquiry pages.
+- Tour catalogue read from PostgreSQL, with category filters.
+- Tour-specific enquiry form with preferred date, traveller count and message.
+- Server-side validation and parameterised SQL inserts.
 - Unique enquiry reference returned after successful submission.
-- Clear notice that an enquiry is not a confirmed reservation or payment.
-
-### Operations dashboard
-- Private token-protected staff dashboard at `/admin`.
-- Enquiry overview with pending, contacted and confirmed counts.
-- Enquiry history with customer contact details and requested experience.
-- Update enquiry status: pending, contacted, confirmed or cancelled.
-- View, publish and hide tour experiences.
-- Add new experiences to the PostgreSQL catalogue.
-
-### Backend and data
-- Node.js HTTP application serves the Vite production build and API routes.
-- PostgreSQL connection pool using the `pg` driver.
-- Parameterised SQL queries and server-side input validation.
-- Protected admin endpoints using a bearer token and timing-safe comparison.
-- Basic enquiry rate limiting, request size limits and security response headers.
-- Health endpoint at `/api/health`.
+- Database health endpoint at `/api/health`.
+- Vercel serverless functions under `api/`.
 
 ## Technology
 
-React 19, Vite 7, React Router, Bootstrap 5, Node.js, PostgreSQL, Neon and Render.
-
-## Repository structure
-
-```text
-Tours-Website/
-├── api/                  # Vercel-compatible serverless API handlers
-├── database/schema.sql   # PostgreSQL schema and sample tour catalogue
-├── lib/db.js             # Shared database helper for Vercel functions
-├── server.js             # Full-stack Node server for Render
-├── src/
-│   ├── assets/           # Brand and destination imagery
-│   ├── pages/            # Home, Explore, Gallery, About, Contact, Admin
-│   ├── App.jsx
-│   └── App.css
-├── package.json
-└── vercel.json
-```
+React, Vite, React Router, Bootstrap, Vercel Functions, Node.js and Neon PostgreSQL.
 
 ## Local development
 
-Requirements: Node.js 20 or later and PostgreSQL.
+1. Install Node.js 20 or later.
+2. Run `npm install`.
+3. Configure `DATABASE_URL` in a local `.env.local` file using a Neon connection string. Never commit this file.
+4. Run the database SQL in `database/schema.sql` against the target Neon database.
+5. Run `npm run dev` for the frontend. For local serverless API testing, use the Vercel CLI with `vercel dev`.
 
-1. Clone and install:
+## Deployment on Vercel
 
-   ```bash
-   git clone https://github.com/ClintonJuma/Tours-Website.git
-   cd Tours-Website
-   npm install
-   ```
+Import this repository into Vercel and select the `main` branch. The repository includes `vercel.json`; the build command is `npm install && npm run build` and the output directory is `dist`.
 
-2. Configure environment variables in a local `.env` or your shell. Do not commit secrets:
+Set the following environment variable in the Vercel project settings for Production, Preview and Development as appropriate:
 
-   ```env
-   DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
-   ADMIN_TOKEN=replace-with-a-long-random-secret
-   NODE_ENV=development
-   ```
+- `DATABASE_URL`: Neon PostgreSQL connection string for the `zabs_explorers` database. Keep it secret and never place it in GitHub source code.
+- `ADMIN_TOKEN`: a long, randomly generated secret used to protect the private `/admin` enquiry dashboard. Keep it secret and never place it in GitHub source code.
 
-3. Apply `database/schema.sql` to the dedicated `zabs_explorers` database. The schema uses `CREATE TABLE IF NOT EXISTS` and an upsert for the sample tour catalogue. Review the sample descriptions and prices before using them commercially.
+After deployment, verify `/api/health`, `/api/tours`, and submit a test enquiry. Do not use the form for real customer enquiries until the production deployment and database connection have been verified.
 
-4. Start the frontend development server:
+## Database
 
-   ```bash
-   npm run dev
-   ```
+The schema is in `database/schema.sql`. It creates a public tour catalogue and a private enquiry table. The API does not expose enquiry records publicly. An authenticated staff/admin interface, email notifications, payment processing, and booking confirmation are not implemented.
 
-   For the full-stack production server, build and start:
+## Operational and content notes
 
-   ```bash
-   npm run build
-   npm start
-   ```
-
-   Open http://localhost:3000 for the full-stack server. Vite development mode can be used for frontend-only work; use Vercel CLI if you specifically want to test the Vercel serverless functions locally.
-
-## API reference
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Application and database health |
-| GET | `/api/tours` | Public active tour catalogue |
-| POST | `/api/bookings` | Submit a tour enquiry |
-| GET | `/api/admin/bookings` | Protected enquiry list and summary |
-| PATCH | `/api/admin/bookings/:reference` | Update enquiry status |
-| GET | `/api/admin/tours` | Protected tour catalogue management |
-| POST | `/api/admin/tours` | Create a tour |
-| PATCH | `/api/admin/tours/:id` | Publish or hide a tour |
-
-Admin endpoints require `Authorization: Bearer ADMIN_TOKEN`.
-
-## Deployment
-
-The Render web service is configured to build with `npm ci && npm run build`, start with `npm start`, and check health at `/api/health`. Set these environment variables in the Render dashboard:
-
-- `DATABASE_URL`: connection string for the `zabs_explorers` database in the dedicated Neon project.
-- `ADMIN_TOKEN`: a strong random secret for the private operations dashboard.
-- `NODE_ENV`: `production`.
-
-Never commit database credentials, admin tokens or other secrets to GitHub. The existing Vercel-compatible API handlers remain in the repository for Vercel deployments; the Render deployment uses `server.js` so the frontend and API run together.
-
-## Data and operational notes
-
-The current catalogue contains six sample experiences and the enquiry table is initially empty. Sample titles, descriptions, itineraries and KES prices are illustrative; they are not verified commercial offers. Confirm details with the operator before advertising them.
-
-The enquiry flow stores requests and returns a reference. It does not confirm tour availability, accept payments, issue tickets or send email notifications. Staff must contact the traveller to confirm arrangements. Before public commercial use, configure a monitored business contact channel, privacy notice, retention policy and appropriate operational process for handling customer enquiries.
+Tour titles, sample itinerary descriptions and KES prices are demonstration content and must be reviewed by the business owner before being advertised as real offers. The enquiry workflow stores requests; it does not confirm availability or accept payments. Configure an actual business contact channel and privacy/retention policy before production use.

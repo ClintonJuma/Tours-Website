@@ -1,43 +1,76 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-const emptyTour={title:"",category:"Wildlife",region:"",duration_days:1,price_kes:0,description:"",image_key:"maasaimara",featured:false};
-function Admin(){
-  const [token,setToken]=useState("");const [bookings,setBookings]=useState([]);const [tours,setTours]=useState([]);const [stats,setStats]=useState({total:0,pending:0,contacted:0,confirmed:0});
-  const [error,setError]=useState("");const [loading,setLoading]=useState(false);const [authenticated,setAuthenticated]=useState(false);const [newTour,setNewTour]=useState(emptyTour);const [notice,setNotice]=useState("");
-  const headers=()=>({Authorization:`Bearer ${token}`,"Content-Type":"application/json"});
-  async function load(event){event?.preventDefault();setError("");setNotice("");setLoading(true);try{
-    const [br,tr]=await Promise.all([fetch("/api/admin/bookings",{headers:headers()}),fetch("/api/admin/tours",{headers:headers()})]);
-    const bd=await br.json();const td=await tr.json();if(!br.ok)throw new Error(bd.error||"Unable to access enquiries.");if(!tr.ok)throw new Error(td.error||"Unable to load tours.");
-    setBookings(bd.bookings||[]);setStats(bd.stats||stats);setTours(td.tours||[]);setAuthenticated(true);
-  }catch(e){setAuthenticated(false);setError(e.message);}finally{setLoading(false);}}
-  async function changeStatus(ref,status){setError("");try{const r=await fetch(`/api/admin/bookings/${encodeURIComponent(ref)}`,{method:"PATCH",headers:headers(),body:JSON.stringify({status})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not update enquiry.");setBookings(items=>items.map(x=>x.booking_ref===ref?{...x,status}:x));setNotice(`Updated ${ref} to ${status}.`);loadDataStats();}catch(e){setError(e.message);}}
-  async function loadDataStats(){try{const r=await fetch("/api/admin/bookings",{headers:headers()});const d=await r.json();if(r.ok)setStats(d.stats||stats);}catch{/* Keep current dashboard data. */}}
-  async function toggleTour(tour){setError("");try{const r=await fetch(`/api/admin/tours/${tour.id}`,{method:"PATCH",headers:headers(),body:JSON.stringify({active:!tour.active})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not update tour.");setTours(items=>items.map(x=>x.id===tour.id?{...x,active:!tour.active}:x));setNotice(`${tour.title} is now ${!tour.active?"published":"hidden"}.`);}catch(e){setError(e.message);}}
-  async function createTour(e){e.preventDefault();setError("");setNotice("");try{const r=await fetch("/api/admin/tours",{method:"POST",headers:headers(),body:JSON.stringify({...newTour,duration_days:Number(newTour.duration_days),price_kes:Number(newTour.price_kes)})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not create tour.");setTours(items=>[...items,d.tour]);setNewTour(emptyTour);setNotice("New experience created and published.");}catch(e){setError(e.message);}}
-  return <section className="container section-pad">
-    <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><span className="eyebrow">Private workspace</span><h1 className="h2 mb-0">Operations dashboard</h1><p className="text-secondary mb-0">Manage tour enquiries and published experiences.</p></div><Link to="/" className="btn btn-outline-brand">Back to website</Link></div>
-    {!authenticated&&<div className="form-panel p-4 p-md-5 mx-auto" style={{maxWidth:600}}><h2 className="h4">Administrator sign in</h2><p className="text-secondary">Use the private administrator token configured in the hosting environment. It is held only in this page's memory.</p><form onSubmit={load}><label className="form-label" htmlFor="adminToken">Administrator token</label><input className="form-control mb-3" id="adminToken" type="password" autoComplete="current-password" value={token} onChange={e=>setToken(e.target.value)} required/><button className="btn btn-brand" disabled={loading}>{loading?"Checking…":"Open dashboard"}</button></form></div>}
-    {error&&<div className="alert alert-danger mt-3">{error}</div>}{notice&&<div className="alert alert-success mt-3" role="status">{notice}</div>}
-    {authenticated&&<div className="mt-4">
-      <div className="row g-3 mb-4">{[["All enquiries",stats.total],["Awaiting response",stats.pending],["Contacted",stats.contacted],["Confirmed",stats.confirmed]].map(([label,value])=><div className="col-6 col-lg-3" key={label}><div className="admin-stat"><strong>{value}</strong><span>{label}</span></div></div>)}</div>
-      <div className="content-panel p-3 p-md-4 mb-4"><div className="d-flex justify-content-between align-items-center mb-3"><h2 className="h4 mb-0">Recent enquiries</h2><button className="btn btn-outline-brand btn-sm" onClick={()=>load()}>Refresh</button></div>
-        {!bookings.length?<p className="text-secondary mb-0">No enquiries have been received yet.</p>:<div className="table-responsive"><table className="table table-hover align-middle admin-table"><thead><tr><th>Reference / date</th><th>Customer</th><th>Experience</th><th>Travellers</th><th>Preferred date</th><th>Status</th></tr></thead><tbody>{bookings.map(b=><tr key={b.booking_ref}><td><strong>{b.booking_ref}</strong><br/><small>{new Date(b.created_at).toLocaleString()}</small></td><td>{b.full_name}<br/><small>{b.email}<br/>{b.phone}</small></td><td>{b.tour_title}</td><td>{b.travelers}</td><td>{b.preferred_date?new Date(b.preferred_date).toLocaleDateString():"Not specified"}</td><td><select className="form-select form-select-sm" value={b.status} onChange={e=>changeStatus(b.booking_ref,e.target.value)} aria-label={`Status for ${b.booking_ref}`}><option value="pending">Pending</option><option value="contacted">Contacted</option><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option></select></td></tr>)}</tbody></table></div>}
+function Admin() {
+  const [token, setToken] = useState("");
+  const [bookings, setBookings] = useState([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+
+  async function loadBookings(event) {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const response = await fetch("/api/admin/bookings", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to access enquiries.");
+      setBookings(data.bookings || []);
+      setAuthenticated(true);
+    } catch (err) {
+      setAuthenticated(false);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section className="container my-5">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><p className="text-uppercase text-primary fw-semibold mb-1">Staff access</p><h1 className="h2 fw-bold mb-0">Enquiry dashboard</h1></div>
+        <Link to="/" className="btn btn-outline-secondary">Back to website</Link>
       </div>
-      <div className="content-panel p-3 p-md-4 mb-4"><h2 className="h4 mb-3">Tour catalogue</h2><div className="table-responsive"><table className="table align-middle admin-table"><thead><tr><th>Experience</th><th>Category</th><th>Duration</th><th>Price (KES)</th><th>Visibility</th><th></th></tr></thead><tbody>{tours.map(t=><tr key={t.id}><td><strong>{t.title}</strong><br/><small>{t.region}</small></td><td>{t.category}</td><td>{t.duration_days} days</td><td>{Number(t.price_kes).toLocaleString("en-KE")}</td><td><span className={`pill ${t.active?"":"bg-light text-secondary"}`}>{t.active?"Published":"Hidden"}</span></td><td><button className="btn btn-sm btn-outline-brand" onClick={()=>toggleTour(t)}>{t.active?"Hide":"Publish"}</button></td></tr>)}</tbody></table></div></div>
-      <div className="content-panel p-3 p-md-4"><h2 className="h4 mb-3">Add an experience</h2><form onSubmit={createTour} className="row g-3">
-        <div className="col-md-6"><label className="form-label">Title *</label><input className="form-control" required minLength="3" value={newTour.title} onChange={e=>setNewTour({...newTour,title:e.target.value})}/></div>
-        <div className="col-md-3"><label className="form-label">Category *</label><select className="form-select" value={newTour.category} onChange={e=>setNewTour({...newTour,category:e.target.value})}>{["Wildlife","City","Cultural","Adventure","Coastal"].map(x=><option key={x}>{x}</option>)}</select></div>
-        <div className="col-md-3"><label className="form-label">Region *</label><input className="form-control" required value={newTour.region} onChange={e=>setNewTour({...newTour,region:e.target.value})}/></div>
-        <div className="col-md-3"><label className="form-label">Duration (days) *</label><input className="form-control" type="number" min="1" max="60" required value={newTour.duration_days} onChange={e=>setNewTour({...newTour,duration_days:e.target.value})}/></div>
-        <div className="col-md-3"><label className="form-label">Price (KES) *</label><input className="form-control" type="number" min="0" required value={newTour.price_kes} onChange={e=>setNewTour({...newTour,price_kes:e.target.value})}/></div>
-        <div className="col-md-3"><label className="form-label">Image selection</label><select className="form-select" value={newTour.image_key} onChange={e=>setNewTour({...newTour,image_key:e.target.value})}>{["maasaimara","kisumu","mombasa","mtkenya","techhub","turkana"].map(x=><option key={x}>{x}</option>)}</select></div>
-        <div className="col-md-3 d-flex align-items-end"><div className="form-check mb-2"><input className="form-check-input" type="checkbox" id="featured" checked={newTour.featured} onChange={e=>setNewTour({...newTour,featured:e.target.checked})}/><label className="form-check-label" htmlFor="featured">Featured experience</label></div></div>
-        <div className="col-12"><label className="form-label">Description *</label><textarea className="form-control" rows="3" minLength="20" required value={newTour.description} onChange={e=>setNewTour({...newTour,description:e.target.value})}/></div>
-        <div className="col-12"><button className="btn btn-brand">Create experience</button></div>
-      </form></div>
-      <button className="btn btn-outline-secondary btn-sm mt-4" onClick={()=>{setAuthenticated(false);setBookings([]);setTours([]);setToken("");}}>Sign out</button>
-    </div>}
-  </section>;
+      <div className="card border-0 shadow-sm mb-4">
+        <div className="card-body p-4">
+          <h2 className="h5 fw-bold">Administrator sign-in</h2>
+          <p className="small text-muted">Enter the ADMIN_TOKEN configured in the Vercel project environment variables. The token is held only in this page's memory.</p>
+          <form className="row g-2" onSubmit={loadBookings}>
+            <div className="col"><label className="visually-hidden" htmlFor="adminToken">Administrator token</label>
+              <input className="form-control" id="adminToken" type="password" autoComplete="current-password" value={token} onChange={(e) => setToken(e.target.value)} required /></div>
+            <div className="col-auto"><button className="btn btn-primary" type="submit" disabled={loading}>{loading ? "Checking…" : "View enquiries"}</button></div>
+          </form>
+          {error && <p className="alert alert-danger mt-3 mb-0">{error}</p>}
+        </div>
+      </div>
+
+      {authenticated && <section>
+        <div className="d-flex justify-content-between align-items-center mb-3">
+          <h2 className="h4 fw-bold mb-0">Recent requests</h2>
+          <span className="badge text-bg-primary">{bookings.length} shown</span>
+        </div>
+        {bookings.length === 0 ? <p className="alert alert-info">No enquiries have been received yet.</p> :
+          <div className="table-responsive">
+            <table className="table table-hover align-middle">
+              <thead><tr><th>Reference / Date</th><th>Customer</th><th>Tour</th><th>Travellers</th><th>Preferred date</th><th>Message</th><th>Status</th></tr></thead>
+              <tbody>{bookings.map((item) => <tr key={item.booking_ref}>
+                <td><strong>{item.booking_ref}</strong><br /><small className="text-muted">{new Date(item.created_at).toLocaleString()}</small></td>
+                <td>{item.full_name}<br /><small>{item.email}<br />{item.phone}</small></td>
+                <td>{item.tour_title}</td>
+                <td>{item.travelers}</td>
+                <td>{item.preferred_date ? new Date(item.preferred_date).toLocaleDateString() : "Not specified"}</td>
+                <td style={{ minWidth: 180 }}>{item.message || "—"}</td>
+                <td><span className="badge text-bg-secondary">{item.status}</span></td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
+        <button className="btn btn-outline-secondary btn-sm" onClick={() => { setAuthenticated(false); setBookings([]); setToken(""); }}>Sign out</button>
+      </section>}
+    </section>
+  );
 }
+
 export default Admin;
