@@ -1,4 +1,4 @@
-import { database, sendJson } from "./_db.js";
+import { database, sendJson } from "../lib/db.js";
 
 const clean = (value, max = 2000) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
