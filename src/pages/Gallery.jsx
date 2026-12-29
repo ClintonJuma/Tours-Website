@@ -1,61 +1,15 @@
-
-import React from "react";
+import maasaimara from "../assets/maasaimara.jpg";
+import mombasa from "../assets/mombasa.jpg";
+import mtkenya from "../assets/mtkenya.jpg";
+import kisumu from "../assets/kisumu.jpg";
+import turkana from "../assets/turkana.jpg";
 import caro from "../assets/caro.jpg";
-import caro1     from "../assets/caro1.jpg";
-
-
-
-function Gallery() {
-  const highlights = [
-    caro,
-    caro1,
-  ];
-  return (
-    <section className="gallery-page d-flex flex-column">
-
-      <header className="container-fluid px-0 bg-light py-5 text-center">
-        <h1 className="display-5 fw-bold">Gallery</h1>
-        <p className="lead mx-auto" style={{ maxWidth: "640px" }}>
-          Glimpses of our most memorable moments—wildlife encounters, cultural
-          celebrations, and tech adventures.
-        </p>
-      </header>
-
-      <section className="container mb-5">
-        <div id="tourCarousel" className="carousel slide shadow-sm" data-bs-ride="carousel">
-          <div className="carousel-indicators">
-            {highlights.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                data-bs-target="#tourCarousel"
-                data-bs-slide-to={i}
-                className={i === 0 ? "active" : ""}
-                aria-label={`Slide ${i + 1}`}
-              />
-            ))}
-          </div>
-
-          <div className="carousel-inner rounded">
-            {highlights.map((src, i) => (
-              <div key={src} className={`carousel-item ${i === 0 ? "active" : ""}`}>
-                <img src={src} className="d-block w-100" alt={`Highlight ${i + 1}`} />
-              </div>
-            ))}
-          </div>
-
-          <button className="carousel-control-prev" type="button" data-bs-target="#tourCarousel" data-bs-slide="prev">
-            <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span className="visually-hidden">Previous</span>
-          </button>
-          <button className="carousel-control-next" type="button" data-bs-target="#tourCarousel" data-bs-slide="next">
-            <span className="carousel-control-next-icon" aria-hidden="true"></span>
-            <span className="visually-hidden">Next</span>
-          </button>
-        </div>
-      </section>
-    </section>
-  );
+import caro1 from "../assets/caro1.jpg";
+import caro2 from "../assets/caro2.jpg";
+function Gallery(){
+  const photos=[[maasaimara,"The open plains of the Maasai Mara"],[mombasa,"Kenya's coastline"],[mtkenya,"Mount Kenya landscapes"],[kisumu,"Lake Victoria and Kisumu"],[turkana,"Northern Kenya"],[caro,"Travel moments"],[caro1,"Wildlife and nature"],[caro2,"Discover somewhere new"]];
+  return <section><header className="page-hero"><div className="container"><span className="eyebrow">A glimpse of Kenya</span><h1>Scenes worth remembering</h1><p>A visual collection of landscapes and experiences that make exploring Kenya special.</p></div></header>
+    <section className="container section-pad"><div className="row g-4 gallery-grid">{photos.map(([src,caption])=><div className="col-sm-6 col-lg-4" key={src}><figure className="mb-0"><img src={src} alt={caption} loading="lazy"/><figcaption className="small text-secondary mt-2">{caption}</figcaption></figure></div>)}</div></section>
+  </section>;
 }
-
 export default Gallery;
