@@ -4,6 +4,7 @@ import Explore from "./pages/Explore";
 import Gallery from "./pages/Gallery";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Admin from "./pages/Admin";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import logo from "./assets/logo.png";
@@ -14,7 +15,7 @@ function App() {
       <nav className="navbar navbar-expand-lg navbar-dark bg-orange">
         <div className="container-fluid px-4">
           <NavLink className="navbar-brand fw-bold d-flex align-items-center" to="/">
-            <img src={logo} alt="Zabs Explorers logo" width="72" height="72" className="me-2" />
+            <img src={logo} alt="Zabs Explorers logo" width="64" height="64" className="me-2" />
             Zabs Explorers
           </NavLink>
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,29 +27,27 @@ function App() {
               <li className="nav-item"><NavLink to="/explore" className="nav-link">Explore</NavLink></li>
               <li className="nav-item"><NavLink to="/gallery" className="nav-link">Gallery</NavLink></li>
               <li className="nav-item"><NavLink to="/about" className="nav-link">About us</NavLink></li>
-              <li className="nav-item"><NavLink to="/contact" className="nav-link">Contact</NavLink></li>
+              <li className="nav-item"><NavLink to="/contact" className="nav-link">Enquire</NavLink></li>
             </ul>
           </div>
         </div>
       </nav>
 
-      <div className="alert alert-warning text-center rounded-0 mb-0 py-2" role="note">
-        Website demonstration · Destinations, prices and brand information are illustrative. No live bookings or payments are processed.
-      </div>
-
-      <main className="container my-5 flex-grow-1">
+      <main className="flex-grow-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <footer className="bg-light text-center py-3">
-        <p className="mb-0">© 2026 Zabs Explorers · Website demonstration</p>
+      <footer className="bg-light text-center py-4 mt-5">
+        <p className="fw-semibold mb-1">Zabs Explorers</p>
+        <p className="small text-muted mb-0">Discover Kenya, one experience at a time.</p>
       </footer>
     </div>
   );
