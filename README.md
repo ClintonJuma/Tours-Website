@@ -26,7 +26,7 @@ React, Vite, React Router, Bootstrap, Vercel Functions, Node.js and Neon Postgre
 
 ## Deployment on Vercel
 
-Import this repository into Vercel and select the `fullstack-vercel` branch. The repository includes `vercel.json`; the build command is `npm install && npm run build` and the output directory is `dist`.
+Import this repository into Vercel and select the `main` branch. The repository includes `vercel.json`; the build command is `npm install && npm run build` and the output directory is `dist`.
 
 Set the following environment variable in the Vercel project settings for Production, Preview and Development as appropriate:
 
