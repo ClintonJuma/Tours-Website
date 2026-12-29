@@ -1,12 +1,37 @@
-# React + Vite
+# Zabs Explorers — Travel Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React single-page website for a travel and exploration brand. The interface is organized into pages for home, destinations, gallery, company information, and contact.
 
-Currently, two official plugins are available:
+## Features visible in the application
+- Client-side navigation with React Router.
+- Dedicated Explore, Gallery, About, and Contact pages.
+- Layout built with Bootstrap.
+- Brand imagery and travel-focused visual assets.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Technology
+React 19, Vite, React Router, and Bootstrap 5.
 
-## Expanding the ESLint configuration
+## Run locally
+Requirements: Node.js and npm.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    git clone https://github.com/ClintonJuma/Tours-Website.git
+    cd Tours-Website
+    npm install
+    npm run dev
+
+Vite prints a local development URL in the terminal. To create a production build:
+
+    npm run build
+    npm run preview
+
+## Project structure
+- src/assets: images and brand assets.
+- src/pages: Home, Explore, Gallery, About, Contact.
+- src/App.jsx: navigation and route configuration.
+- src/main.jsx: application entry point.
+
+## Notes
+This repository contains the frontend application. A production deployment, booking workflow, backend integration, automated tests, and accessibility audit are not documented here and should not be assumed.
+
+## Topics
+react, javascript, vite, bootstrap, react-router, frontend, travel-website
