@@ -1,37 +1,43 @@
-# Zabs Explorers — Travel Website
+# Zabs Explorers — Full-stack tour enquiry website
 
-A React single-page website for a travel and exploration brand. The interface is organized into pages for home, destinations, gallery, company information, and contact.
+A React and Vite website for the Zabs Explorers travel concept. The frontend presents tour experiences and sends visitor enquiries to a serverless API backed by Neon PostgreSQL.
 
-## Features visible in the application
-- Client-side navigation with React Router.
-- Dedicated Explore, Gallery, About, and Contact pages.
-- Layout built with Bootstrap.
-- Brand imagery and travel-focused visual assets.
+## Features
+
+- Responsive home, Explore, Gallery, About and Enquiry pages.
+- Tour catalogue read from PostgreSQL, with category filters.
+- Tour-specific enquiry form with preferred date, traveller count and message.
+- Server-side validation and parameterised SQL inserts.
+- Unique enquiry reference returned after successful submission.
+- Database health endpoint at `/api/health`.
+- Vercel serverless functions under `api/`.
 
 ## Technology
-React 19, Vite, React Router, and Bootstrap 5.
 
-## Run locally
-Requirements: Node.js and npm.
+React, Vite, React Router, Bootstrap, Vercel Functions, Node.js and Neon PostgreSQL.
 
-    git clone https://github.com/ClintonJuma/Tours-Website.git
-    cd Tours-Website
-    npm install
-    npm run dev
+## Local development
 
-Vite prints a local development URL in the terminal. To create a production build:
+1. Install Node.js 20 or later.
+2. Run `npm install`.
+3. Configure `DATABASE_URL` in a local `.env.local` file using a Neon connection string. Never commit this file.
+4. Run the database SQL in `database/schema.sql` against the target Neon database.
+5. Run `npm run dev` for the frontend. For local serverless API testing, use the Vercel CLI with `vercel dev`.
 
-    npm run build
-    npm run preview
+## Deployment on Vercel
 
-## Project structure
-- src/assets: images and brand assets.
-- src/pages: Home, Explore, Gallery, About, Contact.
-- src/App.jsx: navigation and route configuration.
-- src/main.jsx: application entry point.
+Import this repository into Vercel and select the `fullstack-vercel` branch. The repository includes `vercel.json`; the build command is `npm install && npm run build` and the output directory is `dist`.
 
-## Notes
-This repository contains the frontend application. A production deployment, booking workflow, backend integration, automated tests, and accessibility audit are not documented here and should not be assumed.
+Set the following environment variable in the Vercel project settings for Production, Preview and Development as appropriate:
 
-## Topics
-react, javascript, vite, bootstrap, react-router, frontend, travel-website
+- `DATABASE_URL`: Neon PostgreSQL connection string for the `zabs_explorers` database. Keep it secret and never place it in GitHub source code.
+
+After deployment, verify `/api/health`, `/api/tours`, and submit a test enquiry. Do not use the form for real customer enquiries until the production deployment and database connection have been verified.
+
+## Database
+
+The schema is in `database/schema.sql`. It creates a public tour catalogue and a private enquiry table. The API does not expose enquiry records publicly. An authenticated staff/admin interface, email notifications, payment processing, and booking confirmation are not implemented.
+
+## Operational and content notes
+
+Tour titles, sample itinerary descriptions and KES prices are demonstration content and must be reviewed by the business owner before being advertised as real offers. The enquiry workflow stores requests; it does not confirm availability or accept payments. Configure an actual business contact channel and privacy/retention policy before production use.
