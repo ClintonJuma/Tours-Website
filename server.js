@@ -270,7 +270,7 @@ const server = http.createServer(async (req, res) => {
 
   let requested = decodeURIComponent(url.pathname);
   if (requested === "/") requested = "/index.html";
-  const candidate = resolve(dist, `. ${requested}`.trim());
+  const candidate = resolve(dist, `.${requested}`);
   if (!candidate.startsWith(dist + sep) && candidate !== resolve(dist, "index.html")) {
     res.writeHead(400); return res.end("Bad request");
   }
