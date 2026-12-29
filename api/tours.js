@@ -1,4 +1,4 @@
-import { database, sendJson } from "./_db.js";
+import { database, sendJson } from "../lib/db.js";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
