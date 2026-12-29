@@ -1,37 +1,48 @@
 # Zabs Explorers — Travel Website
 
-A React single-page website for a travel and exploration brand. The interface is organized into pages for home, destinations, gallery, company information, and contact.
+A React single-page website concept for a travel and exploration brand. The interface is organised into Home, Explore, Gallery, About and Contact sections.
 
-## Features visible in the application
+## Live demonstration
+
+https://zabs-explorers.onrender.com
+
+The website is a frontend portfolio demonstration. Destination descriptions, sample durations and prices are illustrative. There is no live booking engine, payment processing, or connected enquiry backend.
+
+## Features
+
+- Responsive React interface.
 - Client-side navigation with React Router.
-- Dedicated Explore, Gallery, About, and Contact pages.
-- Layout built with Bootstrap.
-- Brand imagery and travel-focused visual assets.
+- Destination cards with category filtering.
+- Gallery and company-information pages.
+- Contact page that clearly identifies the enquiry workflow as not yet connected.
+- Static-site routing fallback for direct links to app routes.
 
 ## Technology
-React 19, Vite, React Router, and Bootstrap 5.
+
+React, JavaScript, Vite, React Router and Bootstrap.
 
 ## Run locally
+
 Requirements: Node.js and npm.
 
-    git clone https://github.com/ClintonJuma/Tours-Website.git
-    cd Tours-Website
-    npm install
-    npm run dev
+```bash
+git clone https://github.com/ClintonJuma/Tours-Website.git
+cd Tours-Website
+npm ci
+npm run dev
+```
 
-Vite prints a local development URL in the terminal. To create a production build:
+Create a production build:
 
-    npm run build
-    npm run preview
+```bash
+npm run build
+npm run preview
+```
 
-## Project structure
-- src/assets: images and brand assets.
-- src/pages: Home, Explore, Gallery, About, Contact.
-- src/App.jsx: navigation and route configuration.
-- src/main.jsx: application entry point.
+## Deployment
 
-## Notes
-This repository contains the frontend application. A production deployment, booking workflow, backend integration, automated tests, and accessibility audit are not documented here and should not be assumed.
+The site is deployed as a Render static site from the `portfolio-cleanup` branch. The production build uses `npm ci && npm run build` and publishes the `dist` directory.
 
-## Topics
-react, javascript, vite, bootstrap, react-router, frontend, travel-website
+## Scope and limitations
+
+This project demonstrates frontend development and responsive content presentation. Real contact details, verified tour pricing, availability, booking, payment, and customer-enquiry handling must be configured before the website is used commercially.
